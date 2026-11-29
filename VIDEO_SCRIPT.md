@@ -1,0 +1,5 @@
+# 6-minute walkthrough
+0:00–1:30: Show architecture and README. Explain four EC2 instances, Multi-AZ PostgreSQL, S3 and NAT. Show the official AWS pricing pages and explain the NAT hourly and processing charges and cross-AZ assumption. State the actual discrepancies you find during your pricing audit; do not claim unperformed verification.
+1:30–3:30: Open the calculator. Baseline is $1,378.30. Toggle right-sizing, commitment, endpoint, lifecycle and cache one at a time. Explain each trade-off. All enabled gives $909.56, saving $468.74 or 34.01%. Explain cost per 10,000 requests and why commitments compound.
+3:30–5:15: Set requests to zero, then negative and maximum; test NAT and egress too. Reset. Open DevTools, inspect console and network, switch to mobile and desktop. Show actual results and run node test.js.
+5:15–6:30: Explain that estimates depend on workload and region. Preserve Multi-AZ redundancy, test latency and CPU headroom, verify cache hit rate and review storage retrieval charges. Cost reduction is useful only if service reliability remains acceptable.
