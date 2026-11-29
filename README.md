@@ -30,3 +30,31 @@ ChatGPT generated the initial implementation and documentation using the supplie
 ## QA
 - PASS (Node): baseline equality, savings identity, all levers reduce combined cost, zero/negative/maximum/non-numeric input handling, zero-request unit cost.
 - Pending manual: individual toggles, reset, desktop 1920×1080, mobile emulation, console and network tab. Record actual results after running.
+
+## AWS Pricing Verification — November 29, 2026
+
+Official AWS Pricing Calculator:
+https://calculator.aws/#/estimate?id=0f4dbe58a4537ab833d1aca8cc45d9ce0e7b6cc0
+
+| Service | AI Estimate | AWS Estimate |
+|---|---:|---:|
+| EC2 | $485.89 | $485.89 |
+| NAT Gateway | $167.85 | $167.85 |
+| S3 and Requests | $118.30 | $118.30 |
+| RDS PostgreSQL | $407.00 | $512.85 |
+
+EC2, NAT Gateway and S3 estimates matched official AWS pricing.
+
+The RDS estimate differed by $105.85 because the AWS
+calculator used db.m1.large instead of db.m5.large.
+The original database estimate remains provisional.
+
+The audit confirmed that NAT Gateway charges include
+both hourly usage and data processing fees.
+
+Remaining networking, load balancing, database and
+optimization prices are illustrative estimates.
+
+Multi-AZ database redundancy is preserved to protect
+production availability.
+
